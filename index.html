@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NETRA-SHIELD | Cyber-Intelligence & Counter-Espionage C4I</title>
+<style>
+  body { background:#05070f; color:#e2e8f0; font-family:Consolas,monospace; padding:18px; margin:0; }
+  header { display:flex; justify-content:space-between; border-bottom:1px solid #312e81; padding-bottom:12px; margin-bottom:16px; flex-wrap:wrap; }
+  h1 { color:#818cf8; font-size:1.38rem; margin:0; }
+  .grid { display:grid; grid-template-columns:1.3fr 1fr; gap:16px; }
+  @media(max-width:850px){ .grid{ grid-template-columns:1fr; } }
+  .card { background:#0c1021; border:1px solid #312e81; border-radius:8px; padding:14px; }
+  canvas { width:100%; height:340px; background:#04060d; border:1px solid #312e81; border-radius:6px; display:block; }
+  button { background:#4f46e5; color:#fff; border:none; padding:9px 13px; font-weight:bold; border-radius:5px; cursor:pointer; margin:10px 6px 0 0; font-size:0.82rem; }
+  button.red { background:#e11d48; }
+  .box { background:#070a17; border-left:4px solid #818cf8; padding:9px; margin-bottom:9px; font-size:0.84rem; line-height:1.45; }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>NETRA-SHIELD // NATIONAL CYBER-INTEL & TSCM C4I</h1><small style="color:#a5b4fc;">RF Counter-Espionage, Deepfake Forensics, OSINT Radar & Quantum Vault</small></div>
+  <div style="text-align:right;color:#34d399;font-size:0.85rem;"><strong>Istiak Abir & Nusrat Jahan Orin</strong><br><small style="color:#94a3b8;">Department of ICE, BAUET</small></div>
+</header>
+<div class="grid">
+  <div class="card">
+    <canvas id="intelCanvas" width="560" height="340"></canvas>
+    <button class="red" onclick="runIntel('RF')">Sweep VIP Room RF Spy Bug</button>
+    <button onclick="runIntel('MEDIA')">Deepfake Forensics & OSINT</button>
+  </div>
+  <div class="card">
+    <div class="box" id="m1"><strong>MODULE 1 (KAVACH-RF BUG):</strong> KPI Spectrum Sweeper Standby</div>
+    <div class="box" id="m7" style="border-color:#f43f5e;"><strong>MODULE 7 (DEEPFAKE-GUARD):</strong> Audio/Video Neural Forensics Ready</div>
+    <div class="box" id="m2" style="border-color:#f59e0b;"><strong>MODULE 2 (SATYA-OSINT AI):</strong> National Disinformation Radar Active</div>
+    <div class="box" id="m3" style="border-color:#34d399;"><strong>MODULE 3 (VAJRA-QUANTUM):</strong> CRYSTALS-Kyber-768 Vault Locked</div>
+    <div class="box" id="m15" style="border-color:#38bdf8;"><strong>MODULE 15 (NETRA-C4I FUSION):</strong> All-Source Threat Engine Online</div>
+  </div>
+</div>
+<script>
+const c = document.getElementById('intelCanvas'), ctx = c.getContext('2d');
+function drawSpectrum(mode){
+  ctx.clearRect(0,0,560,340);
+  // Frequency Grid
+  ctx.strokeStyle='#1e1b4b';
+  for(let x=0;x<560;x+=50){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,340); ctx.stroke(); }
+  for(let y=0;y<340;y+=50){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(560,y); ctx.stroke(); }
+
+  // Baseline RF Noise Floor
+  ctx.strokeStyle='#34d399'; ctx.lineWidth=2;
+  ctx.beginPath();
+  for(let x=10;x<550;x+=10){
+    let y = 260 + (Math.random()*18 - 9);
+    if(mode==='RF' && x>180 && x<220) y = 75; // Rogue RF Spy Bug Spike at 433.92 MHz
+    if(x===10) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  }
+  ctx.stroke();
+
+  if(mode==='RF'){
+    ctx.fillStyle='#f43f5e'; ctx.beginPath(); ctx.arc(200,75,7,0,Math.PI*2); ctx.fill();
+    ctx.fillText('ROGUE SPY BUG: 433.92 MHz (-38.5 dBm)',130,55);
+  } else if(mode==='MEDIA'){
+    ctx.fillStyle='#f59e0b'; ctx.fillRect(140,110,280,90);
+    ctx.fillStyle='#05070f'; ctx.fillText('SYNTHETIC DEEPFAKE SIGNATURE DETECTED',155,150);
+    ctx.fillText('OSINT BOT SWARM: 185 POSTS/MIN',175,175);
+  }
+}
+function runIntel(mode){
+  drawSpectrum(mode);
+  if(mode==='RF'){
+    document.getElementById('m1').innerHTML = `<strong>MODULE 1 (KAVACH-RF BUG):</strong> <span style="color:#f43f5e;">Covert Bug Found!</span> 433.92 MHz (-38.5 dBm) isolated`;
+    document.getElementById('m3').innerHTML = `<strong>MODULE 3 (VAJRA-QUANTUM):</strong> TSCM Incident Report encrypted via Kyber-768`;
+  } else {
+    document.getElementById('m7').innerHTML = `<strong>MODULE 7 (DEEPFAKE-GUARD):</strong> <span style="color:#f43f5e;">Deepfake Verified!</span> Lip-sync offset 62ms (98.2% Conf.)`;
+    document.getElementById('m2').innerHTML = `<strong>MODULE 2 (SATYA-OSINT AI):</strong> Coordinated bot campaign flagged & neutralized`;
+    document.getElementById('m15').innerHTML = `<strong>MODULE 15 (NETRA-C4I FUSION):</strong> High-priority cyber-intel alert logged`;
+  }
+}
+drawSpectrum(null);
+</script>
+</body>
+</html>
